@@ -1,0 +1,4 @@
+<meta charset=utf8><style>@font-face{font-family:M;src:url(a/Montserrat-Black.ttf)}body{margin:0}</style><div id=r></div><script src=rig.js></script><script>
+function draw(n,num,m,bl){const c={karina:['#8b4256','КАРИНА',-330,1.75],raya:['#40566b','РАЯ',-320,1.75],timur:['#b5733f','ТИМУР',-210,2.1]}[n];
+const t=(y,s,x,f)=>`<text x="360" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="M">${x}</text>`;
+r.innerHTML=`<svg width="720" height="1280" style="display:block"><rect width="720" height="1280" fill="${c[0]}"/><g transform="translate(360 ${760-c[2]*c[3]+(n=='timur'?170:260)}) scale(${c[3]})">${hero(n,{mood:{karina:'cold',raya:'sad',timur:'calm'}[n],mouth:m,blink:bl,arms:n=='timur'?'hold':undefined})}</g>${t(110,64,c[1],'#fff')}${t(190,52,'ГОЛОС '+num,'#F6CF82')}</svg>`}</script>

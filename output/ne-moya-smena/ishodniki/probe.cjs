@@ -1,0 +1,2 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:720,height:1280}});await p.goto('file://'+__dirname+'/probe.html');
+for(const x of['karina1','karina2','karina3','raya1','raya2','timur1','timur2'])for(let i=0;i<6;i++){await p.evaluate(async([n,k,m,b])=>{draw(n,k,m,b);await document.fonts.load('20px M')},[x.slice(0,-1),x.slice(-1),i<5?i*.2:0,i==5?1:0]);await p.screenshot({path:`${__dirname}/probe/${x}_${i}.png`})}await b.close()})()

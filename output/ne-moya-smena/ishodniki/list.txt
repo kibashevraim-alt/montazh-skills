@@ -1,0 +1,7 @@
+karina1|pFZP5JQG7iQjIQuC4Bku|[cold] Вы взяли хлеб без спроса. [firm] Вы уволены, Рая.
+karina2|Xb7hH8MSUJpSbSDYk0k2|[cold] Вы взяли хлеб без спроса. [firm] Вы уволены, Рая.
+karina3|XrExE9yKIg1WjnnlVkGX|[cold] Вы взяли хлеб без спроса. [firm] Вы уволены, Рая.
+raya1|EXAVITQu4vr4xnSDxMaL|[tired] Его же всё равно выбросят. [sad] А у меня сын дома голодный.
+raya2|hpp4J3VqNfWAUOO0d1Us|[tired] Его же всё равно выбросят. [sad] А у меня сын дома голодный.
+timur1|cgSgspJ2msm6clMCkdW9|[childlike, quietly] Мам, тебе больше. Ты же работаешь.
+timur2|FGY2WhTYpPnrIDTdsKH5|[childlike, quietly] Мам, тебе больше. Ты же работаешь.
