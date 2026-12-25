@@ -1,0 +1,20 @@
+<meta charset=utf8><style>@font-face{font-family:M;src:url(a/Montserrat-Black.ttf)}body{margin:0;font-family:M}</style><div id=r></div><script src=rig.js></script><script>
+const q=new URLSearchParams(location.search).get('v');
+const T=(x,y,s,t,f='#fff',e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="M" ${e}>${t}</text>`;
+const G=(x,y,s,g)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;let b='';
+if(q=='cast'){b=`<rect width="1080" height="1350" fill="#f0dfc4"/><rect y="800" width="1080" height="550" fill="#d9b98f"/>`+T(540,95,58,'НЕ МОЯ СМЕНА',INK)
+ +G(205,900,.98,hero('karina',{mood:'cold'}))+G(570,900,.98,hero('raya',{mood:'tired'}))+G(890,900,.98,hero('timur',{mood:'calm',arms:'hold'}))
+ +T(205,965,34,'КАРИНА',INK)+T(570,965,34,'РАЯ',INK)+T(890,965,34,'ТИМУР',INK);
+ [['karina','angry',.7],['raya','scared',.5],['raya','sad',0],['timur','sad',0],['timur','happy',.6]].forEach(([n,m,o],i)=>{const x=20+i*210,hy={karina:-580,raya:-560,timur:-392}[n];
+ b+=`<svg x="${x}" y="1040" width="200" height="250" viewBox="-140 ${hy-150} 280 350"><rect x="-140" y="${hy-150}" width="280" height="350" fill="${['#8b4256','#40566b','#40566b','#b5733f','#b5733f'][i]}"/>${hero(n,{mood:m,mouth:o,tear:m=='sad'}).replace(/id="(.*?)"/g,`id="$1_${i}"`).replace(/url\(#(.*?)\)/g,`url(#$1_${i})`)}</svg>`});
+ document.body.dataset.h=1350}
+else{const tile=[...Array(9)].map((_,r)=>[...Array(12)].map((_,c)=>`<rect x="${c*92-10}" y="${690+r*62}" width="86" height="56" rx="4" fill="${(r*7+c*3)%5?'#b9cbbb':'#aabfae'}"/>`).join('')).join('');
+ b=`<defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#1b2747"/><stop offset="1" stop-color="#54618a"/></linearGradient><radialGradient id="l" cx=".5" cy=".32" r=".75"><stop stop-color="#ffcf7a" stop-opacity=".38"/><stop offset=".6" stop-color="#2a1530" stop-opacity=".12"/><stop offset="1" stop-color="#1a0c22" stop-opacity=".62"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter></defs>
+ <rect width="1080" height="1920" fill="#cdb98f"/><g filter="url(#bl)">${tile}<rect y="1250" width="1080" height="670" fill="#8d6a4e"/><rect y="1236" width="1080" height="22" fill="#6b4d39"/>
+ <rect x="70" y="560" width="400" height="430" fill="#efe6d3" ${S(8)}/><rect x="96" y="586" width="348" height="378" fill="url(#w)"/>${[...Array(12)].map((_,i)=>`<rect x="${120+i%4*80}" y="${760+(i/4|0)*66}" width="38" height="42" fill="${i%5==1?'#ffd56e':'#2b3557'}"/>`).join('')}${[...Array(26)].map((_,i)=>E(104+(i*97)%330,596+(i*61)%355,4,4,'#fff')).join('')}${L('M270 586V964',12,'#efe6d3')}
+ <rect x="740" y="640" width="310" height="660" rx="26" fill="#e9e4d6" ${S(8)}/>${L('M740 860H1050',7)}${L('M775 710V800M775 910V1040',14,'#8c8f94')}<path d="M850 690l110 -8l6 100l-110 8Z" fill="#fff" ${S(4)}/>${L('M880 760q25 -50 50 0M876 725h20',5,'#c9584d')}</g>`
+ +L('M540 0V330',6)+P('M450 400Q460 326 540 322Q620 326 630 400Z','#c9584d')+E(540,402,32,15,'#fff1b8')
+ +G(705,1590,1.28,hero('raya',{mood:'sad',mouth:0,look:-1,tilt:-4}))+G(330,1600,1.22,hero('timur',{mood:'calm',mouth:.35,look:1,arms:'hold',tilt:4}))
+ +`<rect width="1080" height="1920" fill="url(#l)"/>`
+ +`<g paint-order="stroke" stroke="${INK}" stroke-width="16" stroke-linejoin="round">${T(540,1735,62,'ТЕБЕ БОЛЬШЕ.')}${T(540,1810,62,'ТЫ ЖЕ РАБОТАЕШЬ','#F6CF82')}</g>`;document.body.dataset.h=1920}
+r.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${document.body.dataset.h}" style="display:block">${b}</svg>`</script>
