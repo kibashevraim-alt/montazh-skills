@@ -1,0 +1,14 @@
+01|raya|[upset, loud] Пустите! Это мой магазин!
+02|guard|[calm, tired] Рая, ты здесь больше не работаешь.
+03|karina|[calm, cold] Хотите вернуть свою жизнь? [softly] Сначала проживите мою.
+04|raya|[shocked] Кто вы?!
+05|timur|[childlike, worried] Мам, ты вернёшься?
+06|raya|[softly, uncertain] Вернусь. С хлебом.
+07|guard|[apologetic] Приказ Карины. Уволенных не пускать. Даже за хлебом.
+08|karina|[stunned, quiet] Это же… мой приказ.
+09|guard|[quietly, warm] Я бы пустил, Рай. Но она и меня выгонит.
+10|karina|[sad, realizing] Меня здесь все боятся.
+11|lena|[whispering, hurried] Рая, держи! Только Карине не говори.
+12|karina|[shaken] Они прячут хлеб… от меня.
+13|lena|[worried] Рай… а кто теперь их кормить будет?
+14|raya|[confused, quiet] Кого… их?

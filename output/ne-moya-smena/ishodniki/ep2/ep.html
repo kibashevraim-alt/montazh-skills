@@ -1,0 +1,48 @@
+<meta charset=utf8><style>@font-face{font-family:M;src:url(a/Montserrat-Black.ttf)}body{margin:0;overflow:hidden;background:#000}</style><div id=r></div><script src=rig.js></script><script src=bg.js></script><script src=data.js></script><script>
+const G=(x,y,s,g,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${g}</g>`;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2};
+const svg=(b,h=1920)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" style="display:block"><defs><radialGradient id="vg" cy=".45" r=".78"><stop offset=".45" stop-color="#1a0c22" stop-opacity="0"/><stop offset="1" stop-color="#1a0c22" stop-opacity=".62"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF0C4"/><stop offset="1" stop-color="#E9AE4E"/></linearGradient><linearGradient id="top" x2="0" y2="1"><stop stop-color="#0c0703" stop-opacity=".82"/><stop offset="1" stop-color="#0c0703" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="${window.BLUR||4}"/></filter></defs>${b}</svg>`;
+const T=(x,y,s,t,f='#fff',e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="M" ${e}>${t}</text>`;
+function drawBg(n){r.innerHTML=svg(`<g filter="url(#bl)">${BG[n]()}</g>`)}
+let TT=0;const env=()=>{for(const l of LINES){if(TT>=l.at&&TT<l.at+l.dur)return[l.who,l.env[Math.floor((TT-l.at)*30)]||0,l.th]}return['',0,0]};
+function ch(n,x,y,s,o={}){const[w,e,th]=env(),ph={karina:0,raya:1.7,timur:3.1,guard:.8,lena:2.4}[n],br=Math.sin(TT*2+ph),b=(TT+ph)%3.4;
+ const talk=w==n&&!th&&!o.mute;return G(x,y,s,`<g transform="scale(1 ${1+br*.006})">${hero(n,{mouth:talk?e:0,blink:b<.14?1:0,...o,tilt:(o.tilt||0)+Math.sin(TT*1.3+ph)*1.4+(talk?e*2.2:0)})}</g>`)}
+const bread=(x,y,s)=>G(x,y,s,P('M-90 0Q-104 -78 0 -84Q104 -78 90 0Z','#c98a4a')+L('M-46 -60l14 28M-6 -68l14 28M36 -62l14 28',6,'#8f5a2a'));
+const snow=(x,y,w,h)=>rep(22,i=>E(x+(i*97+TT*14*(1+i%3))%w,y+(i*61+TT*(40+i%4*14))%h,4,4,'#ffffffcc'));
+const lamp=()=>L('M540 0V230',6)+P('M450 300Q460 226 540 222Q620 226 630 300Z','#c9584d')+E(540,302,32,15,'#fff1b8');
+const dark=a=>R(0,0,1080,1920,`rgba(14,10,38,${a})`);
+const doc=(p,q)=>G(520,900,1,`<g transform="rotate(-4)">${R(-380,-560,760,1080,'#fffaf0',7,8)}${T(0,-430,58,'ПРИКАЗ',INK)}${T(0,-368,36,'ОБ УВОЛЬНЕНИИ',INK)}${rep(5,i=>L(`M-300 ${-270+i*62}H${[290,250,300,210,270][i]}`,9,'#cfc3b4'))}${T(-120,110,34,'КАССИР: РАЯ',INK)}${T(-108,170,34,'ПРИЧИНА: ХЛЕБ',INK)}${L('M-300 370H60',5)}${T(-120,420,28,'К. ДИРЕКТОР','#7a6a70')}<path d="M-280 350q30 -120 60 -40t50 -30t40 10q40 -70 60 10t90 -40" fill="none" stroke="#27408b" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-p}"/>${q>0?`<g transform="translate(200 300) rotate(-16) scale(${1+(1-cl(q))*1.4})" opacity="${cl(q*2)}">${`<rect x="-170" y="-52" width="340" height="104" rx="12" fill="none" stroke="#b3213f" stroke-width="10"/>`}${T(0,20,54,'УВОЛЕНА','#b3213f')}</g>`:''}</g>`);
+const cu=(n,o,x=540)=>ch(n,x,{raya:2080,karina:2090,timur:1700,guard:2060,lena:2030}[n],{guard:2.05,karina:2.1}[n]||2.2,o);
+const fall=(n=60)=>rep(n,i=>E((i*173+Math.sin(TT+i)*26+TT*(i%5)*9)%1080,(i*211+TT*(110+i%6*34))%1920,4+i%4,4+i%4,'#ffffffd8'));
+const SH=[
+ [0,3.0,'shop',1,1.06,()=>ch('raya',290,1690,1.3,{coat:1,mood:'angry',look:1})+ch('guard',720,1700,1.3,{mood:'tired',arms:'stop',look:-1})+fall()],
+ [3.0,5.9,'shop',1.1,1.2,()=>cu('guard',{mood:'tired',arms:'stop',look:-.4})+fall()],
+ [5.9,7.1,'street',1,1.08,()=>cu('raya',{coat:1,mood:'scared',look:.4})+fall()],
+ [7.1,8.7,'room',1,1.05,()=>R(-200,-200,1500,2400,'#140d1d')+T(540,930,110,'ЧАС НАЗАД','url(#gold)',`opacity="${cl((TT-7.2)/.25)}"`)],
+ [8.7,11.2,'room',1.03,1.12,()=>cu('raya',{mood:'scared',arms:'phone',look:.5},500)],
+ [11.2,13.5,'office',1,1.1,()=>cu('karina',{mood:'happy',arms:'phone',look:.1},520)],
+ [13.5,16.6,'room',1.1,1.22,()=>cu('raya',{mood:TT>14.9?'sad':'scared',arms:'phone',look:TT>15.4?-.6:.3},500)],
+ [16.6,20.0,'hall',1,1.07,()=>ch('raya',720,1610,1.3,{coat:1,mood:'sad',look:-1,tilt:-4})+ch('timur',330,1610,1.25,{mood:'sad',look:1,tilt:4})],
+ [20.0,22.6,'hall',1.05,1.15,()=>cu('raya',{coat:1,mood:TT>21.0?'calm':'sad',look:-.5})],
+ [22.6,25.0,'street',1,1.03,()=>ch('raya',lerp(200,860,(TT-22.6)/2.4),1620-Math.abs(Math.sin(TT*7))*22,1.35,{coat:1,mood:'cold',look:1,tilt:Math.sin(TT*7)*3})+fall(90)],
+ [25.0,29.9,'shop',1.1,1.22,()=>cu('guard',{mood:TT>28.4?'sad':'tired',look:-.4})+fall()],
+ [29.9,33.6,'street',1,1.14,()=>cu('raya',{coat:1,mood:TT>32?'sad':'scared',look:TT>32?-.6:.3})+fall()],
+ [33.6,37.4,'shop',1.15,1.24,()=>cu('guard',{mood:'sad',look:TT>35.4?.6:-.4})+fall()],
+ [37.4,40.4,'street',1.05,1.16,()=>cu('raya',{coat:1,mood:'sad',tear:TT>38.6,look:-.4})+fall()],
+ [40.4,44.2,'shop',1,1.07,()=>{const k=ease((TT-40.5)/.7);return ch('guard',900,1560,1.2,{mood:'calm',look:TT>42?1:-1})+ch('raya',760,1640,1.3,{coat:1,mood:'scared',look:-1,arms:TT>42.9?'bag':undefined})+ch('lena',lerp(500,330,k),1640-Math.abs(Math.sin(k*9))*18,1.3,{mood:'scared',look:TT<41.3?.9:.6,arms:TT>42.9?undefined:'give'})+fall()}],
+ [44.2,47.9,'street',1,1.12,()=>cu('raya',{coat:1,mood:'sad',tear:TT>46.2,arms:'bag',look:TT>46?-.4:.2})+fall()],
+ [47.9,51.2,'shop',1.1,1.2,()=>cu('lena',{mood:'sad',look:.4})+fall()],
+ [51.2,54.0,'street',1.1,1.28,()=>cu('raya',{coat:1,mood:'scared',arms:'bag',look:-.3})+fall()],
+ [54.0,57.2,'facade',1,1.3,()=>`<clipPath id="fw"><rect x="168" y="420" width="744" height="798"/></clipPath><g clip-path="url(#fw)">${ch('karina',540,1900,1.75,{mood:TT>55.7?'happy':'cold',arms:'phone',look:TT>55?-.2:.6})}<path d="M225 760L470 505H600L225 930Z" fill="#ffffff30"/></g>`+R(150,1210,780,26,'#2f4a50')+fall()]];
+const lerp=(a,b,t)=>a+(b-a)*t;
+const HK=[[0,2.9,['НЕ ПУСТИЛИ','В СВОЙ ЖЕ','МАГАЗИН']]];
+function hook(){for(const[a,b,l]of HK)if(TT>=a&&TT<b+.3){const o=a?Math.min(cl((TT-a)/.2),cl((b+.3-TT)/.3)):cl((b+.3-TT)/.3),s=1+(TT-a)*.012,g=l.length-1;
+ return `<g opacity="${o}"><rect width="1080" height="820" fill="url(#top)"/><g transform="translate(540 450) scale(${s}) translate(-540 -450)" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.75))">${l.map((t,i)=>i<g?T(540,(g>1?285:400)+i*145,g>1?124:98,t):T(540,g>1?618:570,g>1?168:150,t,'url(#gold)')).join('')}</g></g>`}return ''}
+function subs(){for(const c of SUB)if(TT>=c.a&&TT<c.b){const k=pop((TT-c.a)/.16),n=c.w.map((w,i)=>`<tspan fill="${c.k.includes(i)?'#F6CF82':'#fff'}">${w}</tspan>`).join(' ');return `<g transform="translate(540 1500) scale(${.86+.14*k})" paint-order="stroke" stroke="${INK}" stroke-width="16" stroke-linejoin="round">${T(0,0,c.w.join(' ').length>17?64:78,n)}</g>`}return ''}
+function frame(t){TT=t;let b;if(t>=57.2){const u=t-57.2;b=R(0,0,1080,1920,'#140d1d')+`<g opacity="${cl(u/.3)}">${T(540,850,96,'НЕ МОЯ СМЕНА','url(#gold)')}</g><g opacity="${cl((u-.7)/.3)}">${T(540,960,54,'КОГО КОРМИЛА РАЯ?')}</g><g opacity="${cl((u-1.4)/.3)}">${T(540,1090,42,'СЕРИЯ 3 — СКОРО','#b9a9c4')}</g>`}
+ else{const s=SH.find(s=>t>=s[0]&&t<s[1]),p=(t-s[0])/(s[1]-s[0]);let z=lerp(s[3],s[4],ease(p)),cx=540,cy=900;if(s[2]=='table'){const q=ease((t-46.6)/.9);z=1+q*.55;cx=540-q*160;cy=900+q*330}
+ let sh=0;for(const h of[55.7]){const d=t-h;if(d>0&&d<.35)sh=Math.sin(d*90)*14*(1-d/.35)}
+ b=`<g transform="translate(${sh} 0) translate(540 900) scale(${z}) translate(${-cx} ${-cy})"><image href="${(window.IMG||{})[s[2]]||'bg_'+s[2]+'.png'}" x="-108" y="-192" width="1296" height="2304"/>${s[5]()}</g><rect width="1080" height="1920" fill="url(#vg)"/>`;
+b+=hook()+subs()}
+ r.innerHTML=svg(b)}
+</script>
