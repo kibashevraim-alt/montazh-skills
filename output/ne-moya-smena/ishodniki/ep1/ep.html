@@ -1,0 +1,46 @@
+<meta charset=utf8><style>@font-face{font-family:M;src:url(a/Montserrat-Black.ttf)}body{margin:0;overflow:hidden;background:#000}</style><div id=r></div><script src=rig.js></script><script src=bg.js></script><script src=data.js></script><script>
+const G=(x,y,s,g,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${g}</g>`;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2};
+const svg=(b,h=1920)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" style="display:block"><defs><radialGradient id="vg" cy=".45" r=".78"><stop offset=".45" stop-color="#1a0c22" stop-opacity="0"/><stop offset="1" stop-color="#1a0c22" stop-opacity=".62"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF0C4"/><stop offset="1" stop-color="#E9AE4E"/></linearGradient><linearGradient id="top" x2="0" y2="1"><stop stop-color="#0c0703" stop-opacity=".82"/><stop offset="1" stop-color="#0c0703" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="${window.BLUR||4}"/></filter></defs>${b}</svg>`;
+const T=(x,y,s,t,f='#fff',e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="M" ${e}>${t}</text>`;
+function drawBg(n){r.innerHTML=svg(`<g filter="url(#bl)">${BG[n]()}</g>`)}
+let TT=0;const env=()=>{for(const l of LINES){if(TT>=l.at&&TT<l.at+l.dur)return[l.who,l.env[Math.floor((TT-l.at)*30)]||0,l.th]}return['',0,0]};
+function ch(n,x,y,s,o={}){const[w,e,th]=env(),ph={karina:0,raya:1.7,timur:3.1}[n],br=Math.sin(TT*2+ph),b=(TT+ph)%3.4;
+ const talk=w==n&&!th&&!o.mute;return G(x,y,s,`<g transform="scale(1 ${1+br*.006})">${hero(n,{mouth:talk?e:0,blink:b<.14?1:0,...o,tilt:(o.tilt||0)+Math.sin(TT*1.3+ph)*1.4+(talk?e*2.2:0)})}</g>`)}
+const bread=(x,y,s)=>G(x,y,s,P('M-90 0Q-104 -78 0 -84Q104 -78 90 0Z','#c98a4a')+L('M-46 -60l14 28M-6 -68l14 28M36 -62l14 28',6,'#8f5a2a'));
+const snow=(x,y,w,h)=>rep(22,i=>E(x+(i*97+TT*14*(1+i%3))%w,y+(i*61+TT*(40+i%4*14))%h,4,4,'#ffffffcc'));
+const lamp=()=>L('M540 0V230',6)+P('M450 300Q460 226 540 222Q620 226 630 300Z','#c9584d')+E(540,302,32,15,'#fff1b8');
+const dark=a=>R(0,0,1080,1920,`rgba(14,10,38,${a})`);
+const doc=(p,q)=>G(520,900,1,`<g transform="rotate(-4)">${R(-380,-560,760,1080,'#fffaf0',7,8)}${T(0,-430,58,'ПРИКАЗ',INK)}${T(0,-368,36,'ОБ УВОЛЬНЕНИИ',INK)}${rep(5,i=>L(`M-300 ${-270+i*62}H${[290,250,300,210,270][i]}`,9,'#cfc3b4'))}${T(-120,110,34,'КАССИР: РАЯ',INK)}${T(-108,170,34,'ПРИЧИНА: ХЛЕБ',INK)}${L('M-300 370H60',5)}${T(-120,420,28,'К. ДИРЕКТОР','#7a6a70')}<path d="M-280 350q30 -120 60 -40t50 -30t40 10q40 -70 60 10t90 -40" fill="none" stroke="#27408b" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-p}"/>${q>0?`<g transform="translate(200 300) rotate(-16) scale(${1+(1-cl(q))*1.4})" opacity="${cl(q*2)}">${`<rect x="-170" y="-52" width="340" height="104" rx="12" fill="none" stroke="#b3213f" stroke-width="10"/>`}${T(0,20,54,'УВОЛЕНА','#b3213f')}</g>`:''}</g>`);
+const SH=[
+ [0,3.3,'office',1,1.05,()=>ch('raya',300,1560,1.28,{work:1,mood:'sad',look:1})+ch('karina',800,1560,1.28,{mood:'cold',look:-1})+R(390,1330,330,300,'#6d3f33',8,10)+R(360,1300,390,40,'#8d5646',8,8)+bread(555,1300,.95)],
+ [3.3,7.15,'office',1,1.12,()=>ch('karina',540,2130,2.2,{mood:TT>5?'angry':'cold',look:-.3})],
+ [7.15,8.7,'office',1.02,1.14,()=>ch('raya',540,2080,2.2,{work:1,mood:'sad',tear:TT>7.7,look:.3})],
+ [8.7,13.2,'room',1,1.1,()=>{const k=TT%1<.5&&TT<12.4?Math.sin(TT*70)*5:0;return R(90,1230,900,60,'#7a5140',8,10)+G(540+k,1060,1,R(-300,-150,600,300,'#c9584d',9,44)+R(-250,-104,500,208,'#20162b',7,20)+`<g opacity="${TT%1<.6||TT>12.4?1:.45}">${T(0,56,160,'5:00','#ffcf7a')}</g>`+R(-210,150,70,28,'#8f3a35',6)+R(140,150,70,28,'#8f3a35',6))+R(868,1130,90,104,'#d7e3e6',7,8)}],
+ [13.2,18.3,'bed',1,1.09,()=>{const u=(1-pop((TT-13.2)/.9))*700,q=Math.sin(TT*9)*3;const H=k=>`<g transform="translate(${540+k*220+q*k} ${1240+u}) scale(${k} 1) rotate(9)">${limb('M60 620Q40 330 10 170',120,'#8fb9b4')}${E(60,420,14,14,'#e6f0e4')+E(20,320,14,14,'#e6f0e4')}${[[-74,-60,-96,-226],[-26,-80,-34,-280],[24,-80,28,-272],[70,-56,86,-214]].map(f=>limb(`M${f[0]} ${f[1]}L${f[2]} ${f[3]}`,38,'#f3c6a4')+E(f[2],f[3]-8,12,14,'#f9ddc9',3)).join('')}${limb('M-78 50Q-150 20 -172 -70',40,'#f3c6a4')}${P('M-92 -70Q0 -110 92 -70Q104 60 66 170Q0 196 -58 170Q-104 60 -92 -70Z','#f3c6a4',8)}${L('M-50 -40v26M0 -52v28M46 -40v26',5,'#c98d78')}${k>0?R(-40,40,84,30,'#e3b27a',4,12):L('M-40 50l50 26',6,'#d0776a')}</g>`;return dark(.22)+H(-1)+H(1)}],
+ [18.3,23.4,'bath',1,1.16,()=>R(170,430,740,900,'#7d5a44',10,30)+`<clipPath id="mr"><rect x="205" y="465" width="670" height="830" rx="14"/></clipPath><g clip-path="url(#mr)">${R(205,465,670,830,'#d5e6e6')}${ch('raya',540,1850,1.95,{mood:'scared',tilt:TT>20.6?-3:0})}<path d="M205 760L560 465H700L205 900Z" fill="#ffffff2c"/></g>`+P('M60 1560Q540 1470 1020 1560L960 1760H120Z','#f4f0e6',9)+L('M540 1500V1430Q540 1390 590 1392',26,'#8c9aa3')+R(800,1400,100,110,'#c9584d',7,10)+L('M830 1400l-14 -90M868 1400l18 -100',14,'#e9b95b')],
+ [23.4,26.9,'hall',1,1.08,()=>ch('timur',lerp(700,540,ease((TT-23.4)/.7)),1500,1.5,{mood:'calm',look:-.2})],
+ [26.9,28.7,'hall',1.04,1.12,()=>ch('raya',540,2080,2.2,{mood:'scared',look:TT>27.8?.8:-.4})],
+ [28.7,31.1,'kitchen',1,1.05,()=>{const o=ease((TT-28.9)/.5);return R(690,560,380,860,'#f7fbff',9,22)+R(722,592,316,796,'#cfe3ee')+L('M722 790H1038M722 990H1038M722 1190H1038',9,'#9fb6c4')+G(880,1190,.5,P('M-40 0v-80h80v80Z','#e8d9a0'))+`<g transform="translate(1070 560) scale(${1-o*1.0+.001} 1)">${R(-380,0,380,860,'#e9e4d6',9,22)}</g>`+ch('raya',380,1570,1.32,{mood:'scared',look:1})}],
+ [31.1,34.2,'kitchen',1.02,1.12,()=>ch('timur',540,1700,2.25,{mood:'calm',look:.2})],
+ [34.2,38.2,'kitchen',1.02,1.15,()=>ch('raya',540,2080,2.2,{mood:'sad',look:TT>36?-.7:.3})],
+ [38.2,41.7,'kitchen',1,1.08,()=>lamp()+snow(96,586,348,378)+ch('raya',705,1560,1.28,{mood:'sad',look:-1,tilt:-4})+ch('timur',330,1570,1.22,{mood:TT>40.2?'happy':'calm',look:1,arms:'hold',tilt:4})],
+ [41.7,43.4,'kitchen',1.04,1.14,()=>ch('raya',540,2080,2.2,{mood:'sad',tear:1,look:-.5})],
+ [43.4,50.1,'table',1,1.0,()=>doc(1,1)+(TT>48.1?`<path d="M225 1378L590 1351" stroke="#E9AE4E" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-ease((TT-48.1)/.4)}"/>`:'')],
+ [50.1,53.6,'room',1,1.08,()=>dark(.1)+ch('raya',540,1610,1.55,{mood:'angry',arms:TT>51.4?'phone':undefined,look:.2})],
+ [53.6,57.3,'room',1.03,1.12,()=>ch('raya',500,2060,2.15,{mood:'calm',arms:'phone',look:TT>55.4?.8:-.3})],
+ [57.3,59.0,'room',1.12,1.2,()=>ch('raya',500,2060,2.15,{mood:'scared',arms:'phone',look:.6})],
+ [59.0,61.4,'office',1,1.1,()=>ch('karina',520,2090,2.1,{mood:'happy',arms:'phone',look:.1})],
+ [61.4,62.7,'room',1.15,1.42,()=>dark(.25)+ch('raya',500,2060,2.15,{mood:'scared',arms:'phone'})]];
+const lerp=(a,b,t)=>a+(b-a)*t;
+const HK=[[0,2.9,['УВОЛИЛА','КАССИРШУ','ЗА ХЛЕБ']],[13.5,17.6,['И ПРОСНУЛАСЬ','В ЕЁ ТЕЛЕ']]];
+function hook(){for(const[a,b,l]of HK)if(TT>=a&&TT<b+.3){const o=a?Math.min(cl((TT-a)/.2),cl((b+.3-TT)/.3)):cl((b+.3-TT)/.3),s=1+(TT-a)*.012,g=l.length-1;
+ return `<g opacity="${o}"><rect width="1080" height="820" fill="url(#top)"/><g transform="translate(540 450) scale(${s}) translate(-540 -450)" style="filter:drop-shadow(0 4px 14px rgba(0,0,0,.75))">${l.map((t,i)=>i<g?T(540,(g>1?285:400)+i*145,g>1?138:98,t):T(540,g>1?618:570,g>1?184:150,t,'url(#gold)')).join('')}</g></g>`}return ''}
+function subs(){for(const c of SUB)if(TT>=c.a&&TT<c.b){const k=pop((TT-c.a)/.16),n=c.w.map((w,i)=>`<tspan fill="${c.k.includes(i)?'#F6CF82':'#fff'}">${w}</tspan>`).join(' ');return `<g transform="translate(540 1500) scale(${.86+.14*k})" paint-order="stroke" stroke="${INK}" stroke-width="16" stroke-linejoin="round">${T(0,0,c.w.join(' ').length>17?64:78,n)}</g>`}return ''}
+function frame(t){TT=t;let b;if(t>=62.7){const u=t-62.7;b=R(0,0,1080,1920,'#140d1d')+`<g opacity="${cl(u/.3)}">${T(540,850,96,'НЕ МОЯ СМЕНА','url(#gold)')}</g><g opacity="${cl((u-.7)/.3)}">${T(540,960,54,'КТО ЗАБРАЛ ЕЁ ЖИЗНЬ?')}</g><g opacity="${cl((u-1.4)/.3)}">${T(540,1090,42,'СЕРИЯ 2 — СКОРО','#b9a9c4')}</g>`}
+ else{const s=SH.find(s=>t>=s[0]&&t<s[1]),p=(t-s[0])/(s[1]-s[0]);let z=lerp(s[3],s[4],ease(p)),cx=540,cy=900;if(s[2]=='table'){const q=ease((t-46.6)/.9);z=1+q*.55;cx=540-q*160;cy=900+q*330}
+ let sh=0;for(const h of[6.1,48.15,62.0]){const d=t-h;if(d>0&&d<.35)sh=Math.sin(d*90)*14*(1-d/.35)}
+ b=`<g transform="translate(${sh} 0) translate(540 900) scale(${z}) translate(${-cx} ${-cy})"><image href="${(window.IMG||{})[s[2]]||'bg_'+s[2]+'.png'}" x="-108" y="-192" width="1296" height="2304"/>${s[5]()}</g><rect width="1080" height="1920" fill="url(#vg)"/>`;
+ if(t>8.7&&t<13.2)b+=dark(.25*(1-cl((t-8.7)/.5))+.12);if(t>=8.55&&t<8.95)b+=R(0,0,1080,1920,`rgba(0,0,0,${1-Math.abs(t-8.72)/.23})`);b+=hook()+subs()}
+ r.innerHTML=svg(b)}
+</script>

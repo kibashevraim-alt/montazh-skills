@@ -1,0 +1,14 @@
+01|raya|[quietly, pleading] Его же всё равно выбросят…
+02|karina|[cold] Правила для всех одни. [firm] Вы уволены.
+03|karina|[sleepy, confused] Пять утра? Я не ставила будильник.
+04|karina|[frightened whisper] Это… не мои руки.
+05|raya|[shocked gasp] Рая?!
+06|karina|[shaken] Это лицо я вчера уволила.
+07|timur|[childlike, sleepy] Мам, ты сегодня хлеб принесёшь?
+08|raya|[confused] А… где еда?
+09|timur|[childlike, simply] Ты сказала, после зарплаты.
+10|karina|[quiet, guilty] Зарплаты не будет. Я сама так решила.
+11|timur|[childlike, quietly] Тебе больше. Ты же работаешь.
+12|karina|[slowly, reading] Приказ об увольнении. [guilty] И подпись… моя.
+13|karina|[determined] Я знаю, кому звонить. Себе.
+14|karina|[calm, slightly mocking] Доброе утро, Рая. Как вам моя жизнь?
