@@ -1,0 +1,12 @@
+01|nura|[elderly woman, hopeful whisper] Карина?.. Это ты?
+02|raya|[nervous] Нет… Я Рая. Просто лук резала.
+03|nura|[elderly woman, gently teasing] И врёшь ты, как она.
+04|karina|[tender, determined, quiet] Я всё исправлю, бабушка. Обещаю.
+05|karina|[suspicious whisper] Свет на складе? Магазин давно закрыт.
+06|oleg|[smug, quiet] Забирай три ящика. Спишем на кассирш. Как всегда.
+07|karina|[shocked whisper] Олег?.. Я ему доверяла.
+08|oleg|[laughing quietly, smug] Раю уже выгнали. Завтра выгоним Лену.
+09|karina|[horrified, quiet] Я увольняла невиновных…
+10|oleg|[sharp, alarmed] Кто здесь?!
+11|timur|[childlike, scared, quiet] Мам, ты где? Мне страшно одному.
+12|oleg|[menacing, slow] Рая… А ты что тут забыла?
