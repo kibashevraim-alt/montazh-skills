@@ -1,0 +1,14 @@
+<meta charset=utf8><style>@font-face{font-family:M;src:url(a/Montserrat-Black.ttf)}body{margin:0}</style><div id=r></div><script src=rig.js></script><script>
+const defs=`<defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF0C4"/><stop offset="1" stop-color="#E9AE4E"/></linearGradient><radialGradient id="a" cx=".5" cy=".4" r=".7"><stop stop-color="#a8324f"/><stop offset="1" stop-color="#5a1430"/></radialGradient><radialGradient id="b" cx=".5" cy=".4" r=".7"><stop stop-color="#6fa8ad"/><stop offset="1" stop-color="#2c4a63"/></radialGradient>
+<clipPath id="L"><rect width="540" height="1080"/></clipPath><clipPath id="R"><rect x="540" width="540" height="1080"/></clipPath><clipPath id="C"><circle cx="540" cy="540" r="500"/></clipPath></defs>`;
+const g=(x,y,s,q)=>`<g transform="translate(${x} ${y}) scale(${s})">${q}</g>`,S0=3.05,HY=505;
+const bread=`<g transform="translate(540 948) scale(1.6)">${P('M-92 14Q-108 -72 0 -78Q108 -72 92 14Q0 32 -92 14Z','#d99a52',6)+L('M-48 -54l14 30M-7 -62l14 30M36 -56l14 30',7,'#8f5a2a')}</g>`;
+const pic=`<rect width="540" height="1080" fill="url(#a)"/><rect x="540" width="540" height="1080" fill="url(#b)"/>
+<g clip-path="url(#L)">${g(540,HY+580*S0,S0,karina({mood:'cold',arms:'down'}))}</g><g clip-path="url(#R)">${g(540,HY+560*S0,S0,raya({mood:'sad',work:1,tear:1}))}</g>
+<path d="M540 -10V1090" stroke="url(#gold)" stroke-width="9"/><path d="M540 0V1080" stroke="#F6CF82" stroke-width="9"/>${bread}`;
+const t=(x,y,s,q,f)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="M" stroke="#2a1522" stroke-width="22" stroke-linejoin="round" paint-order="stroke">${q}</text>`;
+function draw(v){const ring=`<circle cx="540" cy="540" r="500" fill="none" stroke="#2a1522" stroke-width="30"/><circle cx="540" cy="540" r="500" fill="none" stroke="#F0BE66" stroke-width="16"/>`;
+r.innerHTML=v=='avatar'?`<svg width="1080" height="1080" style="display:block">${defs}${pic}</svg>`
+:v=='logo'?`<svg width="1080" height="1350" style="display:block">${defs}<rect width="1080" height="1350" fill="#1c1020"/><g transform="translate(75 40) scale(.86)"><g clip-path="url(#C)">${pic}</g>${ring}</g>${t(540,1075,150,'НЕ МОЯ','#fff')}${t(540,1235,176,'СМЕНА','url(#gold)')}</svg>`
+:`<svg width="700" height="260" style="display:block">${defs}<rect width="700" height="260" fill="#fff"/>${[[130,220],[340,110],[500,56]].map(([x,d])=>`<clipPath id="q${d}"><circle cx="540" cy="540" r="540"/></clipPath><g transform="translate(${x-d/2} ${130-d/2}) scale(${d/1080})"><g clip-path="url(#q${d})">${pic}</g></g>`).join('')}</svg>`}
+</script>
