@@ -1,0 +1,12 @@
+01|karina|[uneasy, quiet] Улица Садовая, дом семь. Я здесь выросла.
+02|nura|[elderly woman, warm] Раечка! Заходи, милая.
+03|karina|[shocked whisper] Бабушка?..
+04|kolya|[old man, cheerful] А мы тебя вчера всем этажом ждали!
+05|nura|[elderly woman, sighs] Моя пенсия кончилась. Если бы не твой хлеб… голодали бы.
+06|karina|[horrified, quiet] Рая кормила мою бабушку. А я её уволила.
+07|raya|[voice trembling] А внучка… не помогает?
+08|nura|[elderly woman, proud] Кариночка? Она большой человек! Занята очень.
+09|nura|[elderly woman, sad, quiet] Три года не звонила.
+10|nura|[elderly woman, whispering] Ты ей не говори, что я голодаю. Ей стыдно будет.
+11|raya|[crying, quiet] Она… уже знает.
+12|nura|[elderly woman, puzzled, quiet] Раечка… а почему ты плачешь, как моя Карина?
