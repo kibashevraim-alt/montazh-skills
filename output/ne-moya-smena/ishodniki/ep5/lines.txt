@@ -1,0 +1,11 @@
+01|raya|[nervous, quick] Я… за трудовой книжкой пришла!
+02|oleg|[suspicious, slow] Ночью? За трудовой?
+03|raya|[nervous] Днём меня охрана не пускает.
+04|oleg|[dismissive, annoyed] В кабинете, в папке. У тебя минута.
+05|karina|[reading slowly, long pauses] Галя… Света… Марат… Дина… Рая.
+06|karina|[horrified, quiet] Пятеро. И везде моя подпись.
+07|karina|[ashamed] Я даже не читала, что подписываю.
+08|oleg|[shouting] Минута прошла!
+09|oleg|[cold, quiet] Она что-то видела. Проследи за ней.
+10|timur|[childlike, weak, sick] Мам… мне жарко.
+11|raya|[panicked] Тимур? Ты весь горишь!
