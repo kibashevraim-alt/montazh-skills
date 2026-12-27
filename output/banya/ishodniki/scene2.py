@@ -74,8 +74,9 @@ def puffmat():
     o=N.new('ShaderNodeOutputMaterial'); t=N.new('ShaderNodeBsdfTransparent'); e=N.new('ShaderNodeEmission'); e.inputs[0].default_value=(1,.96,.9,1); e.inputs[1].default_value=.85
     lw=N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; oi=N.new('ShaderNodeObjectInfo'); s=N.new('ShaderNodeSeparateColor'); L.new(oi.outputs['Color'],s.inputs[0])
     a=N.new('ShaderNodeMath'); a.operation='SUBTRACT'; a.inputs[0].default_value=1; L.new(lw.outputs['Facing'],a.inputs[1])
-    p=N.new('ShaderNodeMath'); p.operation='POWER'; p.inputs[1].default_value=3.5; L.new(a.outputs[0],p.inputs[0])
-    q=N.new('ShaderNodeMath'); q.operation='MULTIPLY'; L.new(p.outputs[0],q.inputs[0]); L.new(s.outputs[0],q.inputs[1])
+    p=N.new('ShaderNodeMath'); p.operation='POWER'; p.inputs[1].default_value=3.0; L.new(a.outputs[0],p.inputs[0])
+    q=N.new('ShaderNodeMath'); q.operation='MULTIPLY'; g=N.new('ShaderNodeNewGeometry'); nz_=N.new('ShaderNodeTexNoise'); nz_.inputs['Scale'].default_value=3.2; nz_.inputs['Detail'].default_value=4; L.new(g.outputs['Position'],nz_.inputs['Vector'])
+    mr=N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=.38; mr.inputs['From Max'].default_value=.66; L.new(nz_.outputs[0],mr.inputs[0]); mu=N.new('ShaderNodeMath'); mu.operation='MULTIPLY'; L.new(p.outputs[0],mu.inputs[0]); L.new(mr.outputs[0],mu.inputs[1]); L.new(mu.outputs[0],q.inputs[0]); L.new(s.outputs[0],q.inputs[1])
     x=N.new('ShaderNodeMixShader'); L.new(q.outputs[0],x.inputs[0]); L.new(t.outputs[0],x.inputs[1]); L.new(e.outputs[0],x.inputs[2]); L.new(x.outputs[0],o.inputs[0]); return m
 PUFF=puffmat()
 # ---------- mesh builder
@@ -133,6 +134,7 @@ def vis(o,spans):
     for a,b in spans:
         key(o,'hide_render',False,a)
         if b: key(o,'hide_render',True,b)
+def lerp(a,b,u): u=max(0,min(1,u)); u=u*u*(3-2*u); return a+(b-a)*u
 WHT=(1,1,1,1); HOLO=(0,1,1,1)
 def appear(o,t,frm=(0,0,.8),ghost=None,hold=.35):
     """ghost=(a,b): green preview, then flies in green at t and turns solid"""
@@ -357,7 +359,7 @@ def light(kind,loc,e,c,size,keys=None):
     return o
 light('POINT',(-.2,1.6,-1.3),0,(1,.6,.28),.25,[(t_pol+.5,0),(t_pol+.9,75),(DUR,75)])
 light('POINT',(.9,.75,F+.55),0,(1,.32,.06),.15,[(t_stove+.4,0),(t_stove+.8,45),(DUR,45)])
-light('POINT',(-1.6,-2.6,-1.0),60,(1,.74,.5),.5)
+light('POINT',(-1.6,-2.6,-1.0),0,(1,.74,.5),.5,[(0,190),(t_ded,190),(t_pol,120),(t_pol+.8,60)])
 sun=light('SUN',(0,0,0),5.2,(1,.8,.55),0); sun.data.angle=.03; sun.rotation_euler=Euler((math.radians(50),0,math.radians(-34)))
 # steam
 def puffs(t0,t1,n,f,s0,s1,rise,al,life):
@@ -366,9 +368,9 @@ def puffs(t0,t1,n,f,s0,s1,rise,al,life):
         vis(o,[(t,t+life)]); key(o,'location',(x,y,z),t); key(o,'location',(x+dx,y,z+rise),t+life); interp(o,'location','LINEAR')
         key(o,'scale',(s0*s,)*3,t); key(o,'scale',(s1*s,)*3,t+life); key(o,'color',(0,1,1,1),t); key(o,'color',(al,1,1,1),t+life*.25); key(o,'color',(0,1,1,1),t+life)
         o.visible_shadow=False
-puffs(t_par-.75,DUR-.3,46,lambda:(R(X0+.4,X1-.4),R(.6,2.4),R(F+.7,F+1.9)),.15,.5,.55,.42,1.7)
+puffs(t_par-.75,DUR-.3,46,lambda:(R(X0+.4,X1-.4),R(.6,2.4),R(F+.7,F+1.9)),.3,.8,.5,.5,1.9)
 puffs(t_par-.6,t_par+.8,10,lambda:(sx+R(-.2,.2),1.4,F+1.2),.12,.42,1.0,.7,.9)
-puffs(t_ba-.2,DUR,34,lambda:(1.42+R(-.03,.03),sy+.25,PT+.2),.09,.36,1.25,.8,1.5)
+puffs(t_ba-.2,DUR,34,lambda:(1.42+R(-.03,.03),sy+.25,PT+.2),.1,.42,1.25,1.0,1.5)
 # ---------- characters
 def empty(loc): o=bpy.data.objects.new('e',None); o.location=loc; col.objects.link(o); return o
 def face(p,brow,look=(0,0)):
@@ -438,7 +440,7 @@ gb=grandpa((-1.15,1.2,F+.18),'bath')
 for o in gb['all']: vis(o,[(t_par-.55,None)])
 gb['e'].rotation_euler=(0,0,.12)
 wob(gb['h'],t_par-.6,DUR,lambda t:dict(rotation_euler=(-.1+.05*math.sin(t*2.4),.1*math.sin(t*2.4),.1*math.sin(t*1.2))))
-wob(gb['a'][1],t_par-.6,DUR,lambda t:dict(rotation_euler=(-2.5+.5*math.sin(t*7) if t<t_ba else -.5,-.35 if t<t_ba else .1,0)))
+wob(gb['a'][1],t_par-.6,DUR,lambda t:dict(rotation_euler=(lerp(-.25,-.5,(t-t_ba)/.4),lerp(-2.35+.3*math.sin(t*9),-.1,(t-t_ba)/.4),0)))
 gb['a'][0].rotation_euler=(-.5,-.1,0)
 # grandma
 ge=empty((2.72,1.95,.2)); g=Part().cyl(.42,.75,(0,0,.4),VIO,r2=.25).ball((.27,.24,.22),(0,0,.8),VIO).ball((.29,.07,.3),(0,-.29,.48),WHITE,(-.22,0,0)); 
@@ -455,7 +457,6 @@ for s in(-1,1):
     o=Part().cyl(.085,.34,(0,0,-.17),VIO,r2=.075).ball(.09,(0,0,0),VIO).ball(.085,(0,0,-.38),SKIN).ob('ga',(s*.27,-.03,.9),0,ge); arms.append(o)
 can=Part().cyl(.16,.28,(0,0,0),BLUE,r2=.15).tor(.13,.018,(0,.04,.17),BLUE,(1.57,0,1.57)).cyl(.03,.42,(-.28,0,.06),BLUE,(0,-.95,0)).cyl(.045,.07,(-.46,0,.19),BLUE,(0,-.95,0),r2=.085).ob('can',(-.42,-.42,.62),.0,ge)
 def suspicious(t): return t>t_last-.1
-def lerp(a,b,u): u=max(0,min(1,u)); u=u*u*(3-2*u); return a+(b-a)*u
 wob(ge,0,DUR,lambda t:dict(rotation_euler=(0,0,lerp(-.25,-.75,(t-t_last)/.5)),location=(2.72,1.95,.2+.015*math.sin(t*4))))
 wob(gh,0,DUR,lambda t:dict(rotation_euler=(lerp(.12+.04*math.sin(t*2),.02,(t-t_last)/.4),lerp(.05*math.sin(t*3),.16 if t<t_gr else -.16,(t-t_last)/.4),0)))
 arms[0].rotation_euler=(-1.0,.2,0); wob(arms[1],0,DUR,lambda t:dict(rotation_euler=(lerp(-1.0,-.35,(t-t_last)/.4),lerp(.35,-.75,(t-t_last)/.4),0)))
@@ -474,7 +475,7 @@ cam.data.dof.use_dof=True; cam.data.dof.aperture_fstop=.9
 K=[(0,(-2.4,-12.2,3.2),(-.2,1,.25)),(t_bath-.1,(-1.0,-10.6,.6),(-.3,1,-.75)),(t_crumb,(-.6,-9.6,-.4),(-.3,1,-1.35)),
 (t_crumb+.7,(-1.3,-7.4,-1.4),(-.55,1,-1.75)),(t_ded,(-1.2,-7.4,-1.5),(-.5,1,-1.75)),(t_wall+.3,(1.2,-9.0,-.9),(-.25,1,-1.55)),(t_walle,(1.0,-9.0,-1.0),(-.25,1,-1.55)),
 (t_stove-.3,(-1.6,-8.3,-1.1),(.15,1,-1.7)),(t_pipe,(-1.4,-8.4,-.9),(.45,1,-1.5)),(t_pol,(.4,-8.7,-1.0),(-.35,1,-1.65)),(t_par-.6,(.3,-8.0,-1.3),(-.5,1,-1.75)),(t_par+.3,(.2,-6.9,-1.5),(-.7,1,-1.85)),
-(t_ba+.1,(.2,-8.3,1.2),(-.0,1,.55)),(t_car+.2,(-.4,-9.0,1.7),(.15,1,.8)),(t_last+.3,(2.6,-7.6,1.6),(1.75,1,.75)),(t_gr,(2.9,-7.2,1.4),(1.85,1,.75)),(t_gr+.9,(1.6,-9.9,.9),(.75,1,-.75)),(DUR,(1.4,-10.3,.8),(.6,1,-.85))]
+(t_ba+.25,(1.6,-10.6,1.9),(1.3,1,.75)),(t_car+.1,(.2,-12.4,2.1),(.75,1,.75)),(t_last+.35,(2.9,-8.0,1.7),(2.12,1,.75)),(t_gr,(2.9,-7.7,1.5),(2.15,1,.8)),(t_gr+.95,(.9,-13.2,.9),(.75,1,-.65)),(DUR,(.7,-13.7,.8),(.7,1,-.7))]
 for f in range(1,int(DUR*FPS)+3):
     t=(f-1)/FPS; i=max(j for j in range(len(K)) if K[j][0]<=t); a=K[i]; b=K[min(i+1,len(K)-1)]; u=0 if a is b else (t-a[0])/(b[0]-a[0]); u=u*u*(3-2*u)
     P=Vector(a[1]).lerp(Vector(b[1]),u)+Vector((.06*math.sin(t*1.1),0,.04*math.sin(t*1.7))); L=Vector(a[2]).lerp(Vector(b[2]),u)
@@ -484,10 +485,10 @@ for f in range(1,int(DUR*FPS)+3):
 # world
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; N=w.node_tree.nodes; L=w.node_tree.links; bg=[n for n in N if n.type=='BACKGROUND'][0]
 tc=N.new('ShaderNodeTexCoord'); sx_=N.new('ShaderNodeSeparateXYZ'); r=N.new('ShaderNodeValToRGB'); L.new(tc.outputs['Generated'],sx_.inputs[0]); L.new(sx_.outputs[2],r.inputs[0])
-r.color_ramp.elements[0].color=(.85,.87,.8,1); r.color_ramp.elements[1].color=(.2,.48,.9,1); r.color_ramp.elements[1].position=.5; L.new(r.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.6
+r.color_ramp.elements[0].color=(.85,.87,.8,1); r.color_ramp.elements[1].color=(.1,.4,.95,1); r.color_ramp.elements[1].position=.5; L.new(r.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=.6
 # render
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=int(sys.argv[2]); c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'
-c.max_bounces=4; c.diffuse_bounces=2; c.glossy_bounces=2; c.transparent_max_bounces=10; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3
+c.use_light_tree=False; c.denoising_prefilter='FAST'; c.max_bounces=4; c.diffuse_bounces=2; c.glossy_bounces=2; c.transparent_max_bounces=10; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3
 sc.render.use_persistent_data=True; sc.render.fps=FPS; sc.render.resolution_x=int(sys.argv[1]); sc.render.resolution_y=int(sys.argv[1])*16//9
 sc.view_settings.view_transform='AgX'
 try: sc.view_settings.look='AgX - Medium High Contrast'
