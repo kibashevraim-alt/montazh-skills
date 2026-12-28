@@ -1,0 +1,5 @@
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const T={'.js':'text/javascript','.html':'text/html','.ttf':'font/ttf','.json':'application/json'};
+exports.open=async(q='',page='index.html',ang='swiftshader')=>{const s=http.createServer((r,o)=>{const f=path.join(__dirname,decodeURIComponent(r.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){o.writeHead(404);return o.end()}o.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});o.end(d)})});await new Promise(r=>s.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({args:['--use-angle='+ang,'--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-gpu-watchdog']});const p=await b.newPage();p.setDefaultTimeout(0);p.on('console',m=>{const t=m.text();if(!/GPU stall|GL Driver/.test(t))console.log('LOG',t.slice(0,900))});p.on('pageerror',e=>console.log('ERR',e.message,e.stack?.slice(0,400)));
+await p.goto(`http://127.0.0.1:${s.address().port}/${page}${q}`);await p.waitForFunction('window.READY',null,{timeout:120000});return{p,close:async()=>{await b.close();s.close()}}};

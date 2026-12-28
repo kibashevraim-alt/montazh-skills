@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:B;src:url(fonts/Montserrat-Black.ttf)}@font-face{font-family:M;src:url(fonts/Montserrat-700.ttf)}
+body{margin:0}</style><canvas id=c width=1080 height=1920></canvas><script type=module>
+await Promise.all([document.fonts.load('40px B','Ёж'),document.fonts.load('40px M','Ёж')]);
+const x=c.getContext('2d'),Y='#FFD23E';const ease=u=>{u=Math.min(1,Math.max(0,u));return 1-Math.pow(1-u,3)};
+// [t0,t1,[строки: текст,размер,цвет,y,появление, опции]]
+const st=(n,a,b,h,s,d)=>({n,a,b,h,s,d});
+const T=[
+{a:0,b:2.45,l:[['Прошу Клода сделать',68,'#fff',330,-1],['ВОТ ТАКУЮ',104,'#fff',440,-1,'B'],['АНИМАЦИЮ',118,Y,556,-1,'B']]},
+{a:2.45,b:4.0,l:[['А получаю',72,'#fff',345,2.58],['ВОТ ЭТО',128,Y,470,3.1,'B']]},
+{a:4.0,b:7.25,l:[['Раньше в ответ летело',62,'#fff',345,4.1],['«Сделай реалистичнее»',70,'#fff',440,5.4,'M',6.6]]},
+{a:7.25,b:10.65,l:[['Теперь прошу добавить',64,'#fff',340,7.36],['11 КОНКРЕТНЫХ',98,Y,452,8.5,'B'],['ВЕЩЕЙ',98,Y,556,8.75,'B']]},
+st(1,10.65,15.02,'Геометрия','Решётка, диски, протектор',12.6),st(2,15.02,18.6,'Дисплейсмент','Настоящий рельеф гор',16.4),st(3,18.6,22.9,'GPU-инстансинг','9 000 деревьев',20.8),st(4,22.9,26.5,'Материалы','Лак, хром и резина',24.7),
+st(5,26.5,28.02,'Золотой час','Низкое солнце',27),st(6,28.02,29.15,'Живые тени','Машина, камни, ограда',28.35),st(7,29.15,31.05,'Объёмная пыль','Из-под колёс',30),st(8,31.05,33.85,'Снежный покров','Горы, ёлки, машина',31.9),st(9,33.85,35.75,'Метель','Тысячи снежинок',34.6),st(10,35.75,37.3,'Свечение фар','Мягкий свет сквозь снег',36.4),st(11,37.3,41.05,'Лавина','Прямо за машиной',39.6),
+{a:41.05,b:42.5,l:[['Вот что',74,'#fff',350,41.2],['ПОЛУЧИЛОСЬ',116,Y,470,41.6,'B']]},
+{a:42.5,b:44.8,l:[['Машина та же',78,'#fff',350,42.65],['Дорога та же',78,'#fff',450,43.7]]},
+{a:44.8,b:46.95,l:[['Просто другие',72,'#fff',345,45],['СЛОВА В ЗАПРОСЕ',92,Y,455,45.6,'B']]},
+{a:46.95,b:53,l:[['Напиши в комментариях',62,'#fff',318,47.1],['МАШИНА',120,'#111',470,47.5,'P'],['пришлю все 11 промптов',60,'#fff',620,49.3]]}];
+function txt(s,sz,col,y,a,f='M'){x.save();x.globalAlpha=a;x.font=`${sz}px ${f}`;const w=x.measureText(s).width;if(w>960){sz*=960/w;x.font=`${sz}px ${f}`}x.textAlign='center';x.textBaseline='alphabetic';x.translate(540,y+(1-a)*22);x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=22;x.shadowOffsetY=4;x.fillStyle=col;x.fillText(s,0,0);x.shadowBlur=7;x.fillText(s,0,0);x.restore();return Math.min(w,960)}
+window.draw=t=>{x.clearRect(0,0,1080,1920);const g=x.createLinearGradient(0,0,0,860);g.addColorStop(0,'rgba(8,8,20,.62)');g.addColorStop(.55,'rgba(8,8,20,.42)');g.addColorStop(1,'rgba(8,8,20,0)');x.fillStyle=g;x.fillRect(0,0,1080,860);
+ const o=T.find(o=>t>=o.a&&t<o.b);if(!o)return;const out=o.b>51?1:1-ease((t-o.b+.12)/.12)*.999;
+ if(o.n){const a=ease((t-o.a)/.25)*out;txt(o.n+' / 11',44,Y,300,a,'B');txt(o.h,92,'#fff',400,a,'B');txt(o.s,56,Y,482,ease((t-o.d)/.25)*out,'M');
+  for(let i=0;i<11;i++){x.globalAlpha=out;x.fillStyle=i<o.n?Y:'rgba(255,255,255,.38)';const w=i==o.n-1?44*ease((t-o.a)/.4):44;x.fillRect(540-(11*54-10)/2+i*54,540,44,0);x.beginPath();x.roundRect(540-292+i*54,530,Math.max(8,w),8,4);x.fill()}x.globalAlpha=1;return}
+ for(const[s,sz,col,y,t0,f,strike]of o.l){const a=ease((t-t0)/.22)*out;if(a<=0)continue;if(f=='P'){const k=.8+.2*ease((t-t0)/.3)+.02*Math.sin((t-t0)*6);x.save();x.globalAlpha=a;x.translate(540,430);x.scale(k,k);x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=30;x.fillStyle=Y;x.beginPath();x.roundRect(-340,-85,680,170,85);x.fill();x.shadowBlur=0;x.fillStyle='#111';x.font='108px B';x.textAlign='center';x.fillText(s,0,41);x.restore();continue}
+  const w=txt(s,sz,col,y,a,f);if(strike&&t>strike){x.strokeStyle='#ff3b3b';x.lineWidth=11;x.lineCap='round';x.globalAlpha=out;x.beginPath();x.moveTo(540-w/2-14,y-16);x.lineTo(540-w/2-14+(w+28)*ease((t-strike)/.25),y-30);x.stroke();x.globalAlpha=1}}};
+window.READY=1</script>
