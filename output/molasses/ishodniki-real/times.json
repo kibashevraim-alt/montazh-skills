@@ -1,0 +1,155 @@
+{
+"total": 84.203,
+"lines": [
+{
+"id": "wave",
+"s": 0.25,
+"e": 7.266,
+"text": "On January fifteenth, nineteen nineteen, a wave twenty-five feet tall came roaring down a street in Boston."
+},
+{
+"id": "speed",
+"s": 7.386,
+"e": 9.605,
+"text": "It moved at thirty-five miles an hour."
+},
+{
+"id": "crush",
+"s": 9.725,
+"e": 10.869,
+"text": "It crushed buildings."
+},
+{
+"id": "tram",
+"s": 11.019,
+"e": 13.421,
+"text": "It even tipped a streetcar off its rails."
+},
+{
+"id": "notwater",
+"s": 13.871,
+"e": 15.446,
+"text": "But this wave wasn't water."
+},
+{
+"id": "mol",
+"s": 15.796,
+"e": 16.968,
+"text": "It was molasses."
+},
+{
+"id": "syrup",
+"s": 17.518,
+"e": 20.692,
+"text": "More than two million gallons of thick, brown, sticky syrup."
+},
+{
+"id": "ginger",
+"s": 20.842,
+"e": 22.693,
+"text": "The stuff you put in gingerbread."
+},
+{
+"id": "died",
+"s": 23.243,
+"e": 25.113,
+"text": "Twenty-one people died that day."
+},
+{
+"id": "strange",
+"s": 25.613,
+"e": 30.366,
+"text": "And the strangest part? The whole neighborhood had seen the warning signs for years."
+},
+{
+"id": "back",
+"s": 30.866,
+"e": 36.388,
+"text": "To understand why, we have to go back to nineteen fifteen, and to one very big tank."
+},
+{
+"id": "harbor",
+"s": 36.688,
+"e": 40.045,
+"text": "It stood right next to the harbor, in the crowded North End."
+},
+{
+"id": "size",
+"s": 40.165,
+"e": 42.617,
+"text": "Fifty feet tall, and ninety feet wide."
+},
+{
+"id": "bake",
+"s": 43.017,
+"e": 45.258,
+"text": "And nobody was planning to bake with it."
+},
+{
+"id": "alc",
+"s": 45.458,
+"e": 50.92,
+"text": "Molasses can be turned into alcohol, and that alcohol was needed to make explosives."
+},
+{
+"id": "war",
+"s": 51.07,
+"e": 53.852,
+"text": "The world was at war, and business was booming."
+},
+{
+"id": "jell",
+"s": 54.302,
+"e": 57.563,
+"text": "The man in charge of building the tank was Arthur Jell."
+},
+{
+"id": "money",
+"s": 57.713,
+"e": 60.758,
+"text": "He was great with money. He was the company treasurer."
+},
+{
+"id": "noteng",
+"s": 61.008,
+"e": 62.912,
+"text": "What he was not, was an engineer."
+},
+{
+"id": "skip",
+"s": 63.362,
+"e": 65.027,
+"text": "So he skipped one tiny step."
+},
+{
+"id": "test",
+"s": 65.227,
+"e": 68.901,
+"text": "He never properly filled the tank with water, to check if it leaked."
+},
+{
+"id": "leaked",
+"s": 69.501,
+"e": 70.262,
+"text": "It leaked."
+},
+{
+"id": "bucket",
+"s": 70.962,
+"e": 75.707,
+"text": "It leaked so much that neighbors came by with buckets, and took free molasses home."
+},
+{
+"id": "do",
+"s": 76.107,
+"e": 78.846,
+"text": "So the company had to do something. And they did."
+},
+{
+"id": "paint",
+"s": 79.246,
+"e": 82.403,
+"text": "They painted the tank brown, so nobody would notice."
+}
+]
+}
