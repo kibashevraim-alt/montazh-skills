@@ -149,6 +149,13 @@ const kidS = (dx: number, z: number, s: number, wz: number, T0: number, p: V, l:
 TH.C = () => kidS(.72, -5.6, 1.15, -18, 24.6, [.05, .75, -3.8], [-.02, 2.0, -9], 56, 5, [-2.2, -9.5, 3.0, 2.6, -10, 3.2]);
 TH.D = () => kidS(.62, -5.35, 1.15, -20, 31.3, [.0, .95, -3.8], [-.05, 2.15, -9], 56, -4, []);
 TH.E = () => kidS(.72, -5.5, 1.15, -19, 20.4, [.05, .8, -3.8], [-.02, 2.15, -9], 58, 4, [-1.9, -10, 3.0, 2.8, -10.5, 3.2, -3.3, -12, 3.1]);
+
+const mol = (col = "#2a0f03") => { flM.color.set(col); flM.roughness = .1; flM.envMapIntensity = 1.5; flM.normalScale.set(.35, .35); };
+const reach = (P: any, t: number, up = false) => { arm(P, "Left", v(.35, .25, .9), v(.05, .5, .95), v(0, .3, 1)); arm(P, "Right", v(.75, .1, .4), v(.15, 1, .25), v(.1, 1, .1)); P.rot.Head = [-.16, .1, .08]; };
+const trap = (id: string, x: number, z: number, sink: number, s: number, t: number) => { const y = w.floodY(x, z, t), P = stand(t, 1); reach(P, t); face1(id, x, y - sink * s, z, P, t, "shock", { yaw: -.12, s, head: [-.2, .05, .1] }); collar(x, y - .02, z, .46 * s, .4 * s, 1.2); };
+TH.F = () => { const t = 20.4; flood(t); mol(); w.lamps.visible = false; w.wave.visible = true; w.setWave(t, -17, 1.2, 7.7); drift(t, -17, 1.2); light(-.6, .42, .5, [0, 1, 3], 14); sun.color.set("#ffc88c"); trap("man", .75, 5.4, 1.05, 1, t); post.haze.value = .5; post.expo.value = .85; post.sat.value = 1.15; look([.1, 2.05, 7.35], [.02, 1.62, 2], 50, -3, .3, 2.0); };
+TH.G = () => { const t = 31.3; flood(t); mol("#3a1605"); w.lamps.visible = false; light(-.7, .35, .3, [0, 1, 3], 14); sun.color.set("#ffb878"); trap("man", .7, 5.6, 1.2, 1.05, t); post.haze.value = .8; post.expo.value = .8; look([.05, 1.75, 7.3], [.0, 1.35, 2], 48, 3, .5, 1.8); };
+TH.H = () => { kidS(.62, -5.05, 1.15, -17.5, 31.3, [.0, 1.0, -3.6], [-.05, 2.0, -9], 56, -4, []); light(-.7, .4, .55, [0, 3, -9], 20); sun.color.set("#ffc890"); post.expo.value = .95; post.haze.value = .35; };
 // ---------- helpers used by the shots ----------
 function zz(t: number) { return -40 + (t - L.e10.s) * 8.2; }
 function hat(t: number, n: number) { hatG.forEach((h, i) => { if (i >= n) return; const [x, z] = [[-.9, 9.2], [1.3, 8.2], [.1, 6.4], [2.4, 5], [-2.6, 6.8]][i]; h.visible = true; h.scale.setScalar(1.15); h.position.set(x, w.floodY(x, z, t) - .02, z); h.rotation.set(.12 * sin(t * .7 + i), i, .5 + .06 * sin(t * .9 + i)); }); }

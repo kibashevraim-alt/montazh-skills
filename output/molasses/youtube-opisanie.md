@@ -1,14 +1,13 @@
 # Для YouTube: выпуск №1
 
 ## Название (Title)
-A 25-Foot Wave of Syrup Hit Boston in 1919
+They Painted Over the Leak. Then 21 People Died
 
-Запасные:
-- They Painted Over the Leak. Then 21 People Died
-- The Syrup Wave Nobody Could Outrun (Boston, 1919)
+Запасное (вместе с обложкой oblozhka-1.jpg):
+- A 25-Foot Wave of Syrup Hit Boston in 1919
 
 ## Обложка (Thumbnail)
-Основная: oblozhka-1.jpg (THEY KNEW). Вторая для сравнения: oblozhka-2.jpg (NOT WATER).
+Основная: oblozhka-3.jpg (FLOOD OF SYRUP). Запасные: oblozhka-1.jpg (THEY KNEW), oblozhka-2.jpg (NOT WATER).
 
 ## Описание (Description), скопировать целиком
 ```
