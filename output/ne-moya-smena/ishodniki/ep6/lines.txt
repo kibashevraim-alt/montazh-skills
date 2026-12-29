@@ -1,0 +1,13 @@
+01|raya|[panicked, quiet] Тридцать девять и пять…
+02|timur|[childlike, weak, sick] Мам… не уходи.
+03|raya|[tender, holding back tears] Я быстро. За лекарством.
+04|pharm|[indifferent, bored] С вас восемьсот рублей.
+05|raya|[quiet, ashamed] У меня… только сто двадцать.
+06|raya|[pleading] Пожалуйста. Сын горит!
+07|pharm|[cold] Правила для всех одни.
+08|karina|[shocked, quiet] Это же… мои слова.
+09|marat|[calm, warm] Я заплачу.
+10|raya|[grateful, confused] Спасибо… А вы кто?
+11|marat|[friendly, surprised] Рая, ты чего? Это я, Марат. Нас с тобой Карина уволила.
+12|karina|[stunned whisper] Я его уволила…
+13|marat|[quiet, serious] Слушай… Хочешь отомстить Карине?
