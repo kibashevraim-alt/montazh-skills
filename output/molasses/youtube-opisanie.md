@@ -12,7 +12,7 @@ A 25-Foot Wave of Syrup Hit Boston in 1919
 
 ## Описание (Description), скопировать целиком
 ```
-In January 1919, a 25-foot wave of molasses crashed through Boston's North End at 35 miles an hour. This is the true story of the Great Molasses Flood, and of the leaking tank everyone had been warned about.
+In January 1919, a 25-foot wave of molasses crashed through Boston's North End at 35 miles an hour. This is the true story of the Great Molasses Flood, and of a leaking tank the whole neighborhood could see.
 
 21 people were killed and about 150 were hurt. The tank had leaked and groaned for years. Instead of fixing it, the company painted it brown.
 
