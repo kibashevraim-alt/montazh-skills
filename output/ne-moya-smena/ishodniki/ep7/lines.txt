@@ -1,0 +1,14 @@
+01|marat|[warm, friendly] Рая! Заходи. Как сын?
+02|raya|[tired, relieved] Спит. Температура спала. Спасибо.
+03|marat|[serious] Теперь нас пятеро. Всех уволила Карина.
+04|galya|[elderly woman, bitter] Двадцать лет мыла полы. Ни разу не опоздала.
+05|dina|[quiet, hurt] А меня уволили беременной.
+06|karina|[horrified, quiet] Я даже имён их не знала…
+07|galya|[angry] Ух, попадись мне эта Карина!
+08|raya|[nervous, quiet] А если… она не знала?
+09|marat|[firm] Там её подпись, Рая.
+10|raya|[determined] Воровал Олег. А свалил на нас. Вот доказательства!
+11|raya|[voice breaking, quiet] Помогите мне. Одна я не справлюсь.
+12|karina|[surprised, quiet] Я впервые прошу о помощи.
+13|galya|[warm, firm] Поможем. Мы своих не бросаем.
+14|karina|[cold, quiet, mysterious] Рая? Приходи в мой кабинет. Одна.
