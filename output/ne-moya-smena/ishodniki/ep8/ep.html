@@ -1,0 +1,57 @@
+<meta charset=utf8><style>@font-face{font-family:M;src:url(a/Montserrat-Black.ttf)}body{margin:0;overflow:hidden;background:#000}</style><canvas id=c style='position:absolute;left:0;top:0;width:1080px;height:1920px'></canvas><div id=r style='position:absolute;left:0;top:0'></div><script src=three.js></script><script src=rig.js></script><script>const BG={},rep=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');const R=(x,y,w,h,f,k=0,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${k?S(k):''}/>`;</script><script src=data.js></script><script>
+const G=(x,y,s,g,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${g}</g>`;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},pop=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2};
+const svg=(b,h=1920)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" style="display:block"><defs><radialGradient id="vg" cy=".45" r=".78"><stop offset=".45" stop-color="#1a0c22" stop-opacity="0"/><stop offset="1" stop-color="#1a0c22" stop-opacity=".62"/></radialGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF0C4"/><stop offset="1" stop-color="#E9AE4E"/></linearGradient><linearGradient id="top" x2="0" y2="1"><stop stop-color="#0c0703" stop-opacity=".82"/><stop offset="1" stop-color="#0c0703" stop-opacity="0"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="${window.BLUR||4}"/></filter></defs>${b}</svg>`;
+const T=(x,y,s,t,f='#fff',e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="M" ${e}>${t}</text>`;
+function drawBg(n){r.innerHTML=svg(`<g filter="url(#bl)">${BG[n]()}</g>`)}
+let TT=0;const env=()=>{for(const l of LINES){if(TT>=l.at&&TT<l.at+l.dur)return[l.who,l.env[Math.floor((TT-l.at)*30)]||0,l.th]}return['',0,0]};
+function ch(n,x,y,s,o={}){const[w,e,th]=env(),ph={karina:0,raya:1.7,timur:3.1,guard:.8,lena:2.4,nura:1.1,kolya:2.9,oleg:.4,pharm:2,marat:.9,galya:.2,dina:1.3,sveta:2.7}[n],br=Math.sin(TT*2+ph),b=(TT+ph)%3.4;
+ const talk=w==n&&!th&&!o.mute;return G(x,y,s,`<g transform="scale(1 ${1+br*.006})">${hero(n,{mouth:talk?e:0,blink:b<.14?1:0,...o,tilt:(o.tilt||0)+Math.sin(TT*1.3+ph)*1.4+(talk?e*2.2:0)})}</g>`)}
+const bread=(x,y,s)=>G(x,y,s,P('M-90 0Q-104 -78 0 -84Q104 -78 90 0Z','#c98a4a')+L('M-46 -60l14 28M-6 -68l14 28M36 -62l14 28',6,'#8f5a2a'));
+const snow=(x,y,w,h)=>rep(22,i=>E(x+(i*97+TT*14*(1+i%3))%w,y+(i*61+TT*(40+i%4*14))%h,4,4,'#ffffffcc'));
+const lamp=()=>L('M540 0V230',6)+P('M450 300Q460 226 540 222Q620 226 630 300Z','#c9584d')+E(540,302,32,15,'#fff1b8');
+const dark=a=>R(0,0,1080,1920,`rgba(14,10,38,${a})`);
+const doc=(p,q)=>G(520,900,1,`<g transform="rotate(-4)">${R(-380,-560,760,1080,'#fffaf0',7,8)}${T(0,-430,58,'ПРИКАЗ',INK)}${T(0,-368,36,'ОБ УВОЛЬНЕНИИ',INK)}${rep(5,i=>L(`M-300 ${-270+i*62}H${[290,250,300,210,270][i]}`,9,'#cfc3b4'))}${T(-120,110,34,'КАССИР: РАЯ',INK)}${T(-108,170,34,'ПРИЧИНА: ХЛЕБ',INK)}${L('M-300 370H60',5)}${T(-120,420,28,'К. ДИРЕКТОР','#7a6a70')}<path d="M-280 350q30 -120 60 -40t50 -30t40 10q40 -70 60 10t90 -40" fill="none" stroke="#27408b" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${1-p}"/>${q>0?`<g transform="translate(200 300) rotate(-16) scale(${1+(1-cl(q))*1.4})" opacity="${cl(q*2)}">${`<rect x="-170" y="-52" width="340" height="104" rx="12" fill="none" stroke="#b3213f" stroke-width="10"/>`}${T(0,20,54,'УВОЛЕНА','#b3213f')}</g>`:''}</g>`);
+const cu=(n,o,x=540)=>ch(n,x,{oleg:2090,nura:1950,kolya:2060,raya:2080,karina:2090,timur:1700,guard:2060,lena:2030}[n],{guard:2.05,karina:2.1}[n]||2.2,o);
+const fall=(n=60)=>rep(n,i=>E((i*173+Math.sin(TT+i)*26+TT*(i%5)*9)%1080,(i*211+TT*(110+i%6*34))%1920,4+i%4,4+i%4,'#ffffffd8'));
+const call=()=>{const k=Math.sin(TT*60)*(TT%1.1<.7?7:0);return G(540+k,930,1,R(-290,-560,580,1120,'#1f2230',10,70)+R(-255,-520,510,1040,'#2f4a63',5,44)+`<clipPath id="cp"><circle cx="0" cy="-130" r="165"/></clipPath><circle cx="0" cy="-130" r="165" fill="#b5733f"/><g clip-path="url(#cp)">${G(0,390,1.3,timur({mood:'sad'}))}</g><circle cx="0" cy="-130" r="165" fill="none" stroke="#F6CF82" stroke-width="10"/>`+T(0,-360,74,'ТИМУР')+T(0,130,40,'ВХОДЯЩИЙ ЗВОНОК','#b9d0e0')+E(-130,330,72,72,'#c9584d',6)+E(130,330,72,72,'#4f9a6a',6)+L('M-165 345Q-130 305 -95 345M95 345Q130 305 165 345',16,'#fff'),-3)};
+const ny=(o,x)=>dark(.2)+cu('raya',{coat:1,...o},x)+fall(30);
+const sheet=(x,y,rot,nm,w,t0,sc=1)=>{const p=cl((TT-t0)/.2);if(p<=0)return'';const k=sc*(1.7-.7*ease(p));return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})" opacity="${cl(p*2)}">${R(-225,-225,450,450,'#00000033',0,8).replace('x="-225" y="-225"','x="-213" y="-211"')}${R(-225,-225,450,450,'#fffaf0',6,8)}${T(0,-158,32,'ПРИКАЗ',INK)}${T(0,-126,20,'ОБ УВОЛЬНЕНИИ','#7a6a70')}${T(0,-20,96,nm,INK)}${L('M-170 30H170M-170 62H110',7,'#cfc3b4')}<path d="M-170 160q20 -80 40 -26t34 -20t26 6q26 -46 40 6t60 -26" fill="none" stroke="#27408b" stroke-width="7" stroke-linecap="round"/><g transform="translate(105 135) rotate(-14)"><rect x="-92" y="-32" width="184" height="60" rx="8" fill="none" stroke="#b3213f" stroke-width="7"/>${T(0,10,32,w,'#b3213f')}</g></g>`};
+const pile=(o=0)=>sheet(290,440,-7,'ГАЛЯ','УВОЛЕНА',15.0-o)+sheet(790,500,6,'СВЕТА','УВОЛЕНА',16.8-o)+sheet(275,1140,5,'МАРАТ','УВОЛЕН',18.5-o)+sheet(805,1180,-6,'ДИНА','УВОЛЕНА',20.2-o)+sheet(540,815,-2,'РАЯ','УВОЛЕНА',21.8-o,1.2);
+const cam2=()=>{const f=Math.max(1-cl((TT-30.9)/.35)*1,0)*(TT>30.9)+Math.max(1-cl((TT-31.6)/.35),0)*(TT>31.6);return G(540,900,.84,G(-540,-900,1,pile(20)))+R(60,240,960,1330,'none',16,60).replace('fill="none"','fill="none"')+L('M150 420V330H240M930 420V330H840M150 1390V1480H240M930 1390V1480H840',12,'#fff')+E(540,1660,64,64,'#fff',8)+E(540,1660,46,46,'#c9584d')+R(-200,-300,1500,2600,`rgba(255,255,255,${Math.min(.95,f)})`)};
+const sick=(m,z,o={})=>R(130,700,820,520,'#7a5140',9,40)+R(260,760,560,330,'#e8edf5',7,70)+ch('timur',540,900+392*z,z,{mood:m,sick:1,look:-.2,...o})+P(`M40 ${1150+Math.sin(TT*2)*5}Q300 1090 540 1120Q780 1090 1040 ${1150+Math.sin(TT*2)*5}V2100H40Z`,'#5b7fa8',9)+rep(5,i=>L(`M${140+i*200} 1140Q${160+i*200} 1500 ${120+i*210} 2000`,10,'#7fa0c4'));
+const c3=(n,x,z,s,o={},y=0,res=1.3)=>({n,x,z,s,y,res,svg:ch(n,0,0,1,o)});
+const KX=.52,RX=-.52,Z=.4;
+const ra=(o,res=1.5)=>c3('raya',RX,Z,.97,{coat:1,look:.8,...o},0,res),ka=(o,res=1.5)=>c3('karina',KX,Z,1,{mood:'cold',look:-.8,...o},0,res);
+const two=(a,b,f)=>({set:'office',fov:42,cam:[a,b,[0,1.16,.1]],ch:f});
+const cu1=(n,o,a=1.95,b=1.55,res=2.4)=>{const x=n=='raya'?RX:KX,d=n=='raya'?.16:-.16;return{set:'office',fov:34,cam:[[x+d,1.42,Z+a+.25],[x+d*.6,1.43,Z+b+.3],[x,n=='raya'?1.28:1.3,Z]],ch:()=>[(n=='raya'?ra:ka)(o(),res)]}};
+const SH=[
+ {t:[0,3.5],...two([.2,1.65,4.9],[0,1.55,4.1],()=>[ra({mood:'scared'}),ka({mood:'cold',arms:'cross'})])},
+ {t:[3.5,6.7],...cu1('raya',()=>({mood:'scared',look:.5}))},
+ {t:[6.7,8.2],...cu1('karina',()=>({mood:'cold',look:-.4}))},
+ {t:[8.2,10.3],set:'office',fov:30,blur:3,cam:[[.3,.42,2.3],[.62,.36,2.05],[.52,.2,.4]],ch:()=>{const u=Math.max(0,Math.sin((TT-8.3)*5.6));return[c3('karina',KX,Z,1,{mood:'cold',tilt:0},u*.035,2.8)]}},
+ {t:[10.3,12.8],...cu1('raya',()=>({mood:'angry',look:.5}),1.9,1.3)},
+ {t:[12.8,14.7],...cu1('karina',()=>({mood:'angry',look:-.5}))},
+ {t:[14.7,16.9],set:'loaf',fov:38,blur:.6,cam:[[.45,2.8,2.4],[.05,2.8,1.9],[0,.06,.14]],ch:()=>[]},
+ {t:[16.9,20.4],...cu1('raya',()=>({mood:'sad',tear:TT>18.3,look:TT<18?-.3:.5}))},
+ {t:[20.4,24.3],...cu1('karina',()=>({mood:'sad',tear:TT>22.3,look:TT<22.6?.4:-.3}),1.9,1.2,2.7)},
+ {t:[24.3,26.5],...two([-.3,1.6,5.1],[-.1,1.55,4.7],()=>[ra({mood:'sad'}),ka({mood:'scared'})])},
+ {t:[26.5,28.2],...cu1('raya',()=>({mood:'calm',look:.6}))},
+ {t:[28.2,30.2],set:'photo',fov:38,blur:.6,cam:[[.2,3.3,1.3],[.03,3.0,.7],[0,.03,.05]],ch:()=>[]},
+ {t:[30.2,33.3],...cu1('karina',()=>({mood:'sad',tear:1,look:0,blink:TT>32.5?1:0}),1.6,1.1,2.8)},
+ {t:[33.3,38.0],...cu1('raya',()=>({mood:TT<36?'angry':'scared',look:.5}),2.0,1.35)},
+ {t:[38.0,39.4],...two([.1,1.55,4.8],[.05,1.55,4.6],()=>[ra({mood:'scared'}),ka({mood:'sad',look:.6})])},
+ {t:[39.4,42.6],...cu1('karina',()=>({mood:'cold',look:TT<40.6?.3:-.3}),1.7,1.0,2.9)},
+ {t:[42.6,44.4],...cu1('raya',()=>({mood:'scared',tear:1,look:.4}),1.7,1.1,2.8)},
+ {t:[44.4,46.4],set:'corr',fov:36,cam:[[.25,1.5,3.6],[.0,1.5,2.7],[-.05,1.28,-.5]],ch:()=>[c3('oleg',.27,-.45,1,{mood:'angry',look:TT>45.6?0:-.9},0,2.2)]}];
+const lerp=(a,b,t)=>a+(b-a)*t;
+function hook(){if(TT>=3)return'';return `<g opacity="${cl((3-TT)/.3)}">${plq(540,365,'ОНА ВСТРЕТИЛА',900,135)}${plq(540,535,'САМУ СЕБЯ!',940,150,'#FFD23F','#c4122f',1.5)}</g>`}
+function subs(){for(const c of SUB)if(TT>=c.a&&TT<c.b){const k=pop((TT-c.a)/.16),n=c.w.map((w,i)=>`<tspan fill="${c.k.includes(i)?'#F6CF82':'#fff'}">${w}</tspan>`).join(' ');return `<g transform="translate(540 1500) scale(${.86+.14*k})" paint-order="stroke" stroke="${INK}" stroke-width="16" stroke-linejoin="round">${T(0,0,c.w.join(' ').length>17?64:78,n)}</g>`}return ''}
+async function frame(t){if(!RD){init3();const mkI=async g=>{const k=new Image();k.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="820" viewBox="-300 -780 600 820">'+g+'</svg>');await k.decode();return k};KT=await mkI(at(0,1.25,timur({mood:'happy'})))}TT=t;let b;if(t>=46.4){const u=t-46.4,o2=cl((u-2.2)/.3),o1=cl(u/.3)*(1-cl((u-1.95)/.25)),k=.9+.1*pop((u-2.2)/.45);
+ b=R(0,0,1080,1920,'#140d1d')+`<g opacity="${o1}">${T(540,850,82,'ОЛЕГ','#fff')}${T(540,960,96,'ВСЁ СЛЫШАЛ','url(#gold)')}</g><g opacity="${o2}"><g transform="translate(540 620) scale(${k})"><clipPath id="lg"><circle r="310"/></clipPath><image href="${(window.IMG||{}).logo||'logo.png'}" x="-310" y="-310" width="620" height="620" clip-path="url(#lg)"/><circle r="310" fill="none" stroke="#F0BE66" stroke-width="12"/></g>${T(540,1065,92,'НЕ МОЯ СМЕНА','url(#gold)')}${T(540,1140,42,'СЕРИЯ 9 — СКОРО','#b9a9c4')}</g><g opacity="${cl((u-2.9)/.3)}">${R(140,1230,800,210,'#7a1f3d',0,36)}${T(540,1315,52,'ХОТИТЕ ТАК ЖЕ?')}${T(540,1395,46,'ПИШИТЕ В ДИРЕКТ «ХОЧУ»','#F6CF82')}</g>`}
+ else{const s=SH.find(s=>t>=s.t[0]&&t<s.t[1]),p=(t-s.t[0])/(s.t[1]-s.t[0]);let sh=0;for(const h of[10.9,44.45]){const d=t-h;if(d>0&&d<.35)sh=Math.sin(d*90)*.03*(1-d/.35)}
+ s.shake=sh;await draw3(s,t,s.ch(),p);b=`<rect width="1080" height="1920" fill="url(#vg)" opacity="${t<3?.4:.7}"/>`;
+b+=hook()+subs()}
+ r.innerHTML=svg(b)}
+</script>
+<script src=world.js></script><script src=cover.js></script>

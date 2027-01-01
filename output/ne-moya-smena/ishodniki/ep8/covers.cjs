@@ -1,0 +1,2 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/ep.html');await p.evaluate(()=>document.fonts.load('20px M'));
+for(const n of[8]){await p.evaluate(n=>{TT=.3;r.innerHTML=svg(coverArt(n))},n);await p.waitForTimeout(80);await p.screenshot({path:`cover${n}.jpg`,type:'jpeg',quality:93})}await b.close()})()

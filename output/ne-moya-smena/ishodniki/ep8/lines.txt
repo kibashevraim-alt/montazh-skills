@@ -1,0 +1,12 @@
+01|karina|[calm, quiet, slightly mocking] Ну здравствуй… Карина.
+02|raya|[shocked whisper] Рая?.. Это ты в моём теле?
+03|karina|[dry irony] Я. И в твоих туфлях. Жмут.
+04|raya|[angry, desperate] Верни мне мою жизнь!
+05|karina|[hurt, quiet] А ты мою вернула? Ты выгнала меня за хлеб.
+06|raya|[ashamed, quiet] Прости. Я даже не читала, что подписываю.
+07|karina|[bitter, voice trembling] Я впервые в жизни сыта. Понимаешь?
+08|karina|[worried, soft] Как мой Тимур?
+09|raya|[gently] Болел. Звал тебя. Уже лучше.
+10|karina|[crying quietly] А меня рядом не было…
+11|raya|[urgent] Олег ворует и валит на людей. Давай остановим его вместе!
+12|karina|[long pause, cold] Нет. Я не хочу обратно.
