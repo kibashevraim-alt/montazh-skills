@@ -1,0 +1,13 @@
+01|karina|[amazed whisper] Полный холодильник… И всё мне одной.
+02|karina|[sad, quiet] Тимуру бы на месяц хватило.
+03|oleg|[smug, slow] Добрый вечер… Рая.
+04|karina|[frightened] Какая Рая? Я Карина!
+05|oleg|[laughing quietly, smug] Я стоял за дверью. Я всё слышал.
+06|oleg|[soft, persuasive] Хочешь остаться богатой? Навсегда?
+07|karina|[hesitant, quiet] Что нужно сделать?
+08|oleg|[calm] Одна подпись. Карина всегда подписывала не читая.
+09|karina|[reading slowly] Заявление в полицию. Кассир Рая воровала…
+10|karina|[shocked] Это же… я!
+11|oleg|[cold, quiet] Уже нет. Её посадят. А ты будешь жить.
+12|karina|[trembling whisper] А Тимур?..
+13|oleg|[cold, menacing] Забудь про него. Подписывай.
